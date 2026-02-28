@@ -1,0 +1,300 @@
+/* Loaded by Leo - Premium Cookie Brand Styles */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bebas+Neue&family=Inter:wght@400;700&display=swap');
+
+:root {
+  --brand: #800700;
+  --brand-dark: #6B0505;
+  --accent: #CC6176;
+  --cream: #F8F0E8;
+  --blush: #F8E0D8;
+  --peach: #F8D0C0;
+  --text: #2B1F1F;
+  --card: #FFF9F6;
+  
+  --font-script: 'Great Vibes', cursive;
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --display-color: var(--brand);
+  --display-font: var(--font-script);
+  --display-weight: 400;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Typography */
+h1, h2, h3, h4, .display-font {
+  font-family: var(--display-font);
+  color: var(--display-color);
+  font-weight: var(--display-weight);
+  text-transform: none;
+  letter-spacing: normal;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+h1 { font-size: clamp(64px, 10vw, 160px); }
+h2 { font-size: clamp(48px, 6vw, 80px); }
+h3 { font-size: clamp(36px, 4vw, 64px); }
+h4 { font-size: clamp(28px, 3vw, 48px); }
+
+.font-script {
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Custom Utilities */
+.selection-maroon::selection {
+  background-color: var(--brand);
+  color: white;
+}
+
+.backdrop-blur-md {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Logo Styles */
+.nav-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  transition: height 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .nav-logo {
+    height: 34px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Drawer & Modal Transitions */
+.drawer-overlay {
+  transition: opacity 0.3s ease;
+}
+
+.drawer-content {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 100vh;
+}
+
+.modal-content {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--peach);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+
+/* Paper Texture */
+.paper-texture {
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+}
+
+/* Watercolor Stain */
+.watercolor-stain {
+  background: radial-gradient(circle at 0% 0%, rgba(204, 97, 118, 0.15) 0%, transparent 40%),
+              radial-gradient(circle at 100% 100%, rgba(204, 97, 118, 0.1) 0%, transparent 40%),
+              radial-gradient(circle at 50% 50%, var(--card) 0%, rgba(248, 224, 216, 0.2) 100%);
+}
+
+/* Product Card Base */
+.product-card {
+  position: relative;
+  padding: 3rem;
+  border-radius: 4rem;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  overflow: hidden;
+  background: transparent;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--card);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: background 0.4s ease;
+    transform: none !important;
+  }
+}
+
+/* Flavor Tints */
+.product-card[data-flavor="lotus"]:hover::before,
+.product-card[data-flavor="lotus"].active::before {
+  background: linear-gradient(135deg, #F8F0E8 0%, #E6D5C3 100%);
+  box-shadow: 0 15px 30px rgba(230, 213, 195, 0.4);
+}
+
+.product-card[data-flavor="bueno"]:hover::before,
+.product-card[data-flavor="bueno"].active::before {
+  background: linear-gradient(135deg, #F8F0E8 0%, #D7C4B7 100%);
+  box-shadow: 0 15px 30px rgba(215, 196, 183, 0.4);
+}
+
+.product-card[data-flavor="smores"]:hover::before,
+.product-card[data-flavor="smores"].active::before {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F0E6 100%);
+  box-shadow: 0 15px 30px rgba(245, 240, 230, 0.4);
+}
+
+.product-card[data-flavor="reeses"]:hover::before,
+.product-card[data-flavor="reeses"].active::before {
+  background: linear-gradient(135deg, #FFF9F0 0%, #EEDC82 100%);
+  box-shadow: 0 15px 30px rgba(238, 220, 130, 0.4);
+}
+
+.product-card[data-flavor="nutella"]:hover::before,
+.product-card[data-flavor="nutella"].active::before {
+  background: linear-gradient(135deg, #FDF8F5 0%, #C4A484 100%);
+  box-shadow: 0 15px 30px rgba(196, 164, 132, 0.4);
+}
+
+.product-card[data-flavor="mm"]:hover::before,
+.product-card[data-flavor="mm"].active::before {
+  background: linear-gradient(135deg, #FDF8F5 0%, #E8D8F8 100%);
+  box-shadow: 0 15px 30px rgba(232, 216, 248, 0.4);
+}
+
+/* Box Selection Cards */
+.box-option-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 2rem;
+  background: white;
+  border: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.box-option-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(128, 7, 0, 0.1);
+  border-color: var(--peach);
+}
+
+.box-option-card.active {
+  border-color: var(--burgundy);
+  background: var(--cream);
+}
+
+.box-option-card .box-number {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--burgundy);
+  width: 80px;
+  text-align: center;
+}
+
+/* Progress Indicator */
+.progress-bar-container {
+  height: 6px;
+  background: var(--peach);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--burgundy);
+  transition: width 0.4s ease;
+}
+
+/* Sticky Progress Bar for Mobile */
+.sticky-progress {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--peach);
+  z-index: 30;
+  box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+}
+
+/* Flavor Grid Scrollable */
+.flavor-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+}

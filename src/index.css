@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Fredoka:wght@300..700&display=swap');
+
+@theme {
+  --font-brand: "Outfit", sans-serif;
+  --font-display: "Fredoka", sans-serif;
+  
+  --color-brand-maroon: #7A0000;
+  --color-brand-cream: #FDF8F5;
+  --color-brand-peach: #FAD9D5;
+  --color-brand-brown: #5D4037;
+  --color-brand-rose: #D27D7D;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-brown font-brand;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-brand;
+  }
+}
+
+.paper-texture {
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+}
+
+.watercolor-stain {
+  background: radial-gradient(circle at 0% 0%, rgba(250, 217, 213, 0.6) 0%, transparent 40%),
+              radial-gradient(circle at 100% 100%, rgba(250, 217, 213, 0.4) 0%, transparent 40%),
+              radial-gradient(circle at 50% 50%, rgba(253, 248, 245, 1) 0%, rgba(250, 217, 213, 0.2) 100%);
+}

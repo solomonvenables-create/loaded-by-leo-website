@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loaded by Leo | Premium Handcrafted Cookies</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              burgundy: '#800700',
+              accent: '#CC6176',
+              cream: '#F8F0E8',
+              blush: '#F8E0D8',
+              peach: '#F8D0C0',
+              text: '#2B1F1F',
+              card: '#FFF9F6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="selection-maroon">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-brand-cream py-6 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center gap-8">
+        <div class="cursor-pointer" onclick="scrollToSection('home')">
+          <img src="https://github.com/solomonvenables-create/loaded-by-leo-assets/blob/main/bannerlogo.png?raw=true" alt="Loaded by Leo" class="nav-logo">
+        </div>
+        <div class="hidden md:flex gap-6 uppercase text-xs font-bold tracking-widest">
+          <button onclick="scrollToSection('home')" class="hover:text-brand-burgundy transition-colors text-brand-burgundy">home</button>
+          <button onclick="scrollToSection('menu')" class="hover:text-brand-burgundy transition-colors">menu</button>
+          <button onclick="scrollToSection('bundles')" class="hover:text-brand-burgundy transition-colors">bundles</button>
+          <button onclick="scrollToSection('process')" class="hover:text-brand-burgundy transition-colors">process</button>
+          <button onclick="scrollToSection('order')" class="hover:text-brand-burgundy transition-colors">order</button>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <button onclick="scrollToSection('order')" class="hidden sm:flex items-center gap-2 bg-brand-burgundy text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-lg active:scale-95">
+          Order Now
+        </button>
+        <button onclick="openCart()" class="relative p-2 hover:bg-brand-peach rounded-full transition-colors">
+          <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+          <span id="cart-count" class="absolute top-0 right-0 bg-brand-burgundy text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+        </button>
+        <button onclick="openMenu()" class="md:hidden p-2">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white p-8 flex-col items-center justify-center gap-8 hidden">
+    <button onclick="closeMenu()" class="absolute top-8 right-8 p-2">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <button onclick="scrollToSection('home')" class="text-4xl font-heading hover:text-brand-burgundy">home</button>
+    <button onclick="scrollToSection('menu')" class="text-4xl font-heading hover:text-brand-burgundy">menu</button>
+    <button onclick="scrollToSection('bundles')" class="text-4xl font-heading hover:text-brand-burgundy">bundles</button>
+    <button onclick="scrollToSection('process')" class="text-4xl font-heading hover:text-brand-burgundy">process</button>
+    <button onclick="scrollToSection('order')" class="text-4xl font-heading hover:text-brand-burgundy">order</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0 opacity-10">
+      <img src="https://github.com/solomonvenables-create/loaded-by-leo-assets/blob/main/circlelogo.png?raw=true" class="absolute top-[-10%] left-[-10%] w-1/3 rotate-12" alt="">
+      <img src="https://github.com/solomonvenables-create/loaded-by-leo-assets/blob/main/circlelogo.png?raw=true" class="absolute bottom-[-10%] right-[-10%] w-1/3 -rotate-12" alt="">
+    </div>
+    
+    <div class="relative z-10 text-center px-6">
+      <div class="animate-fade-in">
+        <h1 class="text-7xl md:text-[10rem] leading-[0.85] mb-4">
+          Loaded <br> by Leo
+        </h1>
+        <p class="text-xl md:text-3xl font-heading uppercase tracking-[0.3em] text-brand-text/60 mb-12">
+          Freshly baked weekly.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button onclick="scrollToSection('order')" class="bg-brand-burgundy text-white px-12 py-5 rounded-full text-lg font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-2xl active:scale-95">
+            Order Now
+          </button>
+          <button onclick="scrollToSection('menu')" class="bg-white text-brand-text px-12 py-5 rounded-full text-lg font-bold uppercase tracking-widest hover:bg-brand-peach transition-all shadow-xl active:scale-95">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl md:text-7xl mb-4">Our Cookies</h2>
+      <p class="text-lg uppercase tracking-widest text-brand-text/50 font-bold">Sold in curated boxes of 3, 6, or 9.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap justify-center gap-4 mb-16">
+      <button data-filter="All" class="filter-btn px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-brand-burgundy text-white shadow-lg">All</button>
+      <button data-filter="popular" class="filter-btn px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-white text-brand-text hover:bg-brand-peach">Most popular</button>
+      <button data-filter="new" class="filter-btn px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-white text-brand-text hover:bg-brand-peach">New</button>
+    </div>
+
+    <!-- Product Grid (Alternating) -->
+    <div id="product-grid" class="space-y-32">
+      <!-- Injected by script.js -->
+    </div>
+  </section>
+
+  <!-- Bundles Section -->
+  <section id="bundles" class="py-24 bg-brand-blush/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-brand-text/40 font-bold mb-12">Perfect for events, gifting, and weekend treats.</p>
+        <h2 class="text-5xl md:text-7xl mb-4">Loaded Bundles</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <!-- Bundle 3 -->
+        <div onclick="openBundleModal('bundle-3')" class="bg-white p-12 md:p-16 rounded-[4rem] shadow-2xl text-center flex flex-col items-center cursor-pointer transition-all hover:scale-[1.02] group">
+          <span class="text-brand-burgundy font-bold tracking-widest uppercase text-[10px] mb-6">Bundle of 3</span>
+          <h3 class="text-[120px] leading-none mb-4">3</h3>
+          <p class="text-brand-text/40 font-bold uppercase tracking-[0.2em] text-xs mb-12">Cookies</p>
+          <div class="text-5xl font-heading text-brand-burgundy mb-12">35DHS</div>
+          <button class="w-full bg-brand-burgundy text-white py-5 rounded-full font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-xl">
+            Select Flavors
+          </button>
+        </div>
+
+        <!-- Bundle 6 (Most Popular) -->
+        <div onclick="openBundleModal('bundle-6')" class="relative bg-white p-12 md:p-16 rounded-[4rem] shadow-2xl text-center flex flex-col items-center cursor-pointer transition-all hover:scale-[1.02] group border-[3px] border-brand-burgundy">
+          <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-burgundy text-white px-8 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] whitespace-nowrap shadow-lg">
+            Most Popular
+          </div>
+          <span class="text-brand-burgundy font-bold tracking-widest uppercase text-[10px] mb-6">Bundle of 6</span>
+          <h3 class="text-[120px] leading-none mb-4">6</h3>
+          <p class="text-brand-text/40 font-bold uppercase tracking-[0.2em] text-xs mb-6">Cookies</p>
+          <p class="text-[9px] font-bold uppercase tracking-widest text-brand-burgundy mb-10">Most customers choose the 6-box</p>
+          <div class="text-5xl font-heading text-brand-burgundy mb-12">65DHS</div>
+          <button class="w-full bg-brand-burgundy text-white py-5 rounded-full font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-xl">
+            Select Flavors
+          </button>
+        </div>
+
+        <!-- Bundle 9 -->
+        <div onclick="openBundleModal('bundle-9')" class="bg-white p-12 md:p-16 rounded-[4rem] shadow-2xl text-center flex flex-col items-center cursor-pointer transition-all hover:scale-[1.02] group">
+          <span class="text-brand-burgundy font-bold tracking-widest uppercase text-[10px] mb-6">Bundle of 9</span>
+          <h3 class="text-[120px] leading-none mb-4">9</h3>
+          <p class="text-brand-text/40 font-bold uppercase tracking-[0.2em] text-xs mb-12">Cookies</p>
+          <div class="text-5xl font-heading text-brand-burgundy mb-12">95DHS</div>
+          <button class="w-full bg-brand-burgundy text-white py-5 rounded-full font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-xl">
+            Select Flavors
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center mt-20">
+        <p class="text-[10px] md:text-xs uppercase tracking-[0.3em] text-brand-text/40 font-bold">Limited weekly production. Pre-order required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process" class="py-24 max-w-4xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <h2 class="text-5xl md:text-7xl mb-4">The Process</h2>
+      <p class="text-lg uppercase tracking-widest text-brand-text/50 font-bold">Freshly baked, just for you</p>
+    </div>
+
+    <div class="relative space-y-12">
+      <div class="absolute left-[23px] top-0 bottom-0 w-px bg-brand-peach"></div>
+      <div class="flex gap-8 items-start relative">
+        <div class="w-12 h-12 rounded-full bg-brand-burgundy text-white flex items-center justify-center font-bold text-xl shrink-0 z-10 shadow-lg">1</div>
+        <p class="text-xl md:text-2xl font-bold leading-tight pt-2">Dm me on Instagram with your order anytime.</p>
+      </div>
+      <div class="flex gap-8 items-start relative">
+        <div class="w-12 h-12 rounded-full bg-brand-burgundy text-white flex items-center justify-center font-bold text-xl shrink-0 z-10 shadow-lg">2</div>
+        <p class="text-xl md:text-2xl font-bold leading-tight pt-2">Cookies are ‘made to order’ weekly to ensure ultimate freshness and zero waste.</p>
+      </div>
+      <div class="flex gap-8 items-start relative">
+        <div class="w-12 h-12 rounded-full bg-brand-burgundy text-white flex items-center justify-center font-bold text-xl shrink-0 z-10 shadow-lg">3</div>
+        <p class="text-xl md:text-2xl font-bold leading-tight pt-2">The deadline to order is Wednesday.</p>
+      </div>
+      <div class="flex gap-8 items-start relative">
+        <div class="w-12 h-12 rounded-full bg-brand-burgundy text-white flex items-center justify-center font-bold text-xl shrink-0 z-10 shadow-lg">4</div>
+        <p class="text-xl md:text-2xl font-bold leading-tight pt-2">Cookies are freshly baked on Friday and ready for collection/ delivery in the afternoon to ensure best quality and freshness.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Section -->
+  <section id="order" class="py-24">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20">
+      <div>
+        <h2 class="text-5xl md:text-7xl mb-8">Place Your Order</h2>
+        <p class="text-xl text-brand-text/70 mb-12 leading-relaxed">
+          Choose your box. Pick your flavours. We bake the rest.
+        </p>
+        
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center gap-4 p-6 bg-brand-card rounded-3xl">
+            <i data-lucide="instagram" class="w-8 h-8 text-brand-burgundy"></i>
+            <div>
+              <p class="font-bold uppercase tracking-widest text-xs opacity-40">Instagram</p>
+              <a href="https://instagram.com/loadedbyleo" target="_blank" class="text-xl font-bold hover:text-brand-burgundy">@loadedbyleo</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-6 bg-brand-card rounded-3xl">
+            <i data-lucide="mail" class="w-8 h-8 text-brand-burgundy"></i>
+            <div>
+              <p class="font-bold uppercase tracking-widest text-xs opacity-40">Email</p>
+              <a href="mailto:loadedbyleo@gmail.com" class="text-xl font-bold hover:text-brand-burgundy">loadedbyleo@gmail.com</a>
+            </div>
+          </div>
+          <button onclick="window.open('https://instagram.com/loadedbyleo', '_blank')" class="bg-brand-text text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-black transition-all flex items-center justify-center gap-3 active:scale-[0.98]">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+            DM on Instagram
+          </button>
+          <button onclick="handleWhatsAppCheckout(event)" class="bg-brand-text text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-black transition-all flex items-center justify-center gap-3 active:scale-[0.98]">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+            DM on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <form id="order-form" class="bg-brand-card p-10 md:p-16 rounded-[60px] shadow-sm border border-brand-peach/20">
+        <div class="space-y-8">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest mb-3 opacity-50">Your Name</label>
+            <input required name="name" type="text" class="w-full bg-white border border-brand-peach/30 px-8 py-5 rounded-3xl text-lg focus:ring-2 focus:ring-brand-burgundy transition-all" placeholder="Leo Smith">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest mb-3 opacity-50">Phone Number</label>
+            <input required name="phone" type="tel" class="w-full bg-white border border-brand-peach/30 px-8 py-5 rounded-3xl text-lg focus:ring-2 focus:ring-brand-burgundy transition-all" placeholder="+971 50 000 0000">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest mb-3 opacity-50">Pickup or Delivery</label>
+            <div class="flex gap-4">
+              <label class="flex-1">
+                <input type="radio" name="method" value="Pickup" class="hidden peer" checked>
+                <div class="w-full py-4 rounded-2xl font-bold uppercase tracking-widest text-xs text-center cursor-pointer transition-all bg-white text-brand-text border border-brand-peach/30 peer-checked:bg-brand-burgundy peer-checked:text-white peer-checked:border-brand-burgundy peer-checked:shadow-lg">Pickup</div>
+              </label>
+              <label class="flex-1">
+                <input type="radio" name="method" value="Delivery" class="hidden peer">
+                <div class="w-full py-4 rounded-2xl font-bold uppercase tracking-widest text-xs text-center cursor-pointer transition-all bg-white text-brand-text border border-brand-peach/30 peer-checked:bg-brand-burgundy peer-checked:text-white peer-checked:border-brand-burgundy peer-checked:shadow-lg">Delivery</div>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest mb-3 opacity-50">Notes</label>
+            <textarea name="notes" class="w-full bg-white border border-brand-peach/30 px-8 py-5 rounded-3xl text-lg focus:ring-2 focus:ring-brand-burgundy transition-all min-h-[120px]" placeholder="Any special requests?"></textarea>
+          </div>
+          
+          <button type="submit" class="w-full bg-brand-burgundy text-white py-6 rounded-full text-xl font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-[0.98]">
+            <i data-lucide="instagram" class="w-6 h-6"></i>
+            CHECKOUT ON INSTAGRAM
+          </button>
+          <button onclick="handleWhatsAppCheckout(event)" class="w-full bg-brand-burgundy text-white py-6 rounded-full text-xl font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-[0.98]">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+            CHECKOUT ON WHATSAPP
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-20 bg-brand-text text-white text-center">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-center items-center mb-[18px]">
+        <img src="https://github.com/solomonvenables-create/loaded-by-leo-assets/blob/main/circlelogo.png?raw=true" 
+             alt="Loaded by Leo" 
+             class="block object-contain opacity-95"
+             style="width: 140px; height: auto;">
+      </div>
+      <div class="flex justify-center gap-8 mb-12">
+        <button onclick="scrollToSection('home')" class="hover:text-brand-peach transition-colors uppercase text-xs font-bold tracking-widest">Home</button>
+        <button onclick="scrollToSection('menu')" class="hover:text-brand-peach transition-colors uppercase text-xs font-bold tracking-widest">Menu</button>
+        <button onclick="scrollToSection('order')" class="hover:text-brand-peach transition-colors uppercase text-xs font-bold tracking-widest">Order</button>
+      </div>
+      <p class="text-white/30 text-sm uppercase tracking-widest font-bold">
+        © 2026 Loaded by Leo. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-[70] hidden">
+    <div onclick="closeCart()" class="drawer-overlay absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0"></div>
+    <div class="drawer-content absolute top-0 right-0 bottom-0 bg-brand-card w-full max-w-md shadow-2xl flex flex-col translate-x-full">
+      <div class="p-8 border-b border-brand-peach/20 flex justify-between items-center">
+        <h2 class="text-2xl">Your Cart</h2>
+        <button onclick="closeCart()" class="p-2 hover:bg-brand-peach rounded-full">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-8 space-y-8">
+        <!-- Injected by script.js -->
+      </div>
+
+      <div class="p-8 bg-brand-cream border-t border-brand-peach/20 sticky bottom-0 shadow-[0_-10px_20px_rgba(0,0,0,0.02)]">
+        <div id="cart-summary" class="space-y-3 mb-8">
+          <!-- Summary lines (subtotal, delivery) injected by script.js -->
+        </div>
+        <div class="flex flex-col gap-3">
+          <button onclick="handleInstagramCheckout(event)" class="w-full bg-brand-burgundy text-white py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-xl flex items-center justify-center gap-2 active:scale-[0.98]">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+            CHECKOUT ON INSTAGRAM
+          </button>
+          <button onclick="handleWhatsAppCheckout(event)" class="w-full bg-brand-burgundy text-white py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-xl flex items-center justify-center gap-2 active:scale-[0.98]">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            CHECKOUT ON WHATSAPP
+          </button>
+          <button onclick="closeCart()" class="w-full bg-white text-brand-text py-4 rounded-full font-bold uppercase tracking-widest hover:bg-brand-peach/30 transition-all border border-brand-peach/50 active:scale-[0.98]">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('product-modal')">
+    <div class="modal-content relative bg-white w-full max-w-4xl max-h-[90vh] rounded-[40px] md:rounded-[60px] shadow-2xl overflow-y-auto md:overflow-hidden flex flex-col md:flex-row" onclick="event.stopPropagation()">
+      <!-- Injected by script.js -->
+    </div>
+  </div>
+
+  <!-- Box Selection Modal -->
+  <div id="box-selection-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('box-selection-modal')">
+    <div class="modal-content relative bg-white w-full max-w-xl max-h-[90vh] rounded-[40px] md:rounded-[60px] shadow-2xl overflow-y-auto p-8 md:p-12" onclick="event.stopPropagation()">
+      <button onclick="closeModal('box-selection-modal')" class="absolute top-8 right-8 z-10 p-2 hover:bg-brand-peach rounded-full">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl mb-2">Choose your box</h2>
+        <p class="text-xs font-bold uppercase tracking-widest opacity-40">Select a size to start building</p>
+      </div>
+      <div class="space-y-4">
+        <div onclick="openFlavourSelectionModal(3)" class="box-option-card group">
+          <div class="box-number display-font">3</div>
+          <div>
+            <h4 class="text-xl">Box of 3</h4>
+            <p class="text-sm opacity-60">Perfect for a personal treat</p>
+          </div>
+        </div>
+        <div onclick="openFlavourSelectionModal(6)" class="box-option-card group">
+          <div class="box-number display-font">6</div>
+          <div>
+            <h4 class="text-xl flex items-center gap-3">
+              Box of 6
+            </h4>
+            <p class="text-sm opacity-60">Most customers choose this</p>
+          </div>
+        </div>
+        <div onclick="openFlavourSelectionModal(9)" class="box-option-card group">
+          <div class="box-number display-font">9</div>
+          <div>
+            <h4 class="text-xl flex items-center gap-3">
+              Box of 9
+            </h4>
+            <p class="text-sm opacity-60">Best for sharing & events</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flavour Selection Modal -->
+  <div id="flavour-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('flavour-modal')">
+    <div class="modal-content relative bg-white w-full max-w-2xl max-h-[90vh] rounded-[40px] md:rounded-[60px] shadow-2xl overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+      <!-- Injected by script.js -->
+    </div>
+  </div>
+
+  <!-- Order Copied Modal -->
+  <div id="copy-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('copy-modal')">
+    <div class="modal-content relative bg-white w-full max-w-sm rounded-[40px] shadow-2xl p-8 text-center" onclick="event.stopPropagation()">
+      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-2">Order Copied!</h3>
+      <p class="text-brand-text/60 mb-8">Paste this message into your Instagram DM to @loadedbyleo</p>
+      <div class="flex flex-col gap-3">
+        <button onclick="closeModal('copy-modal')" class="w-full bg-brand-burgundy text-white py-4 rounded-full font-bold uppercase tracking-widest hover:bg-brand-text transition-all shadow-lg">
+          Got it
+        </button>
+        <button id="copy-again-btn" class="w-full bg-white text-brand-text py-4 rounded-full font-bold uppercase tracking-widest hover:bg-brand-peach/30 transition-all border border-brand-peach/50">
+          Copy Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
